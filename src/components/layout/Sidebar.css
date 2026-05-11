@@ -1,0 +1,195 @@
+.desktop-sidebar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .desktop-sidebar {
+    display: block;
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 50;
+    animation-fill-mode: forwards;
+  }
+
+  .sidebar-container {
+    background: rgba(38, 29, 20, 0.92);
+    backdrop-filter: blur(24px) saturate(1.5);
+    border-radius: 32px;
+    border: 1px solid rgba(212, 150, 42, 0.18);
+    box-shadow: 
+      0 24px 72px rgba(0, 0, 0, 0.70),
+      0 6px 20px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(212, 150, 42, 0.12),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+    padding: 28px 0;
+    width: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .sidebar-container {
+      width: 72px;
+    }
+  }
+
+  .sidebar-brand {
+    padding-bottom: 22px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .brand-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    font-family: var(--font-cormorant);
+    color: var(--color-creme);
+  }
+
+  .brand-letter {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--color-safran);
+    text-transform: uppercase;
+  }
+
+  .brand-to {
+    font-size: 14px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--color-creme);
+    margin: 4px 0;
+    opacity: 0.8;
+  }
+
+  .sidebar-separator {
+    width: 28px;
+    height: 1px;
+    background: rgba(212, 150, 42, 0.40);
+    margin: 0 auto;
+  }
+
+  .sidebar-links {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 8px 0;
+  }
+
+  .sidebar-link {
+    width: 100%;
+    padding: 12px 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: rgba(242, 232, 213, 0.40); /* creme 40% */
+    text-decoration: none;
+    transition: all 180ms ease;
+  }
+
+  .sidebar-link-label {
+    font-family: var(--font-dm-sans);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .sidebar-link-indicator {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 22px;
+    border-radius: 0 2px 2px 0;
+    background: var(--color-safran);
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .sidebar-link:hover {
+    color: var(--color-creme);
+  }
+  .sidebar-link:hover svg {
+    transform: scale(1.1);
+  }
+
+  .sidebar-link.active {
+    color: var(--color-safran);
+  }
+  .sidebar-link.active .sidebar-link-label {
+    color: var(--color-safran);
+  }
+  .sidebar-link.active .sidebar-link-indicator {
+    opacity: 1;
+  }
+
+  /* Tooltip */
+  .sidebar-tooltip {
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translate(0, -50%); /* Start at 0 offset, animate from -8px in JS or hover */
+    margin-left: 16px;
+    background: rgba(38, 29, 20, 0.96);
+    border: 1px solid rgba(212, 150, 42, 0.22);
+    border-radius: 8px;
+    padding: 6px 14px;
+    color: var(--color-creme);
+    font-family: var(--font-dm-sans);
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 200ms ease;
+    transform: translate(-8px, -50%);
+  }
+
+  .sidebar-link:hover .sidebar-tooltip,
+  .sidebar-whatsapp:hover .sidebar-tooltip {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+
+  .sidebar-whatsapp {
+    padding-top: 14px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 200ms ease;
+  }
+  .sidebar-whatsapp:hover {
+    transform: scale(1.14);
+  }
+  
+  .whatsapp-tooltip {
+    background: #25D366;
+    color: var(--color-bg-main);
+    border-color: #25D366;
+    font-weight: 600;
+  }
+}
+
+/* Entrance Animation */
+@keyframes sidebarEntrance {
+  from {
+    transform: translate(-56px, -50%);
+    opacity: 0;
+  }
+  to {
+    transform: translate(0, -50%);
+    opacity: 1;
+  }
+}
+.desktop-sidebar {
+  animation: sidebarEntrance 540ms var(--bezier-entrance) both;
+}

@@ -1,0 +1,43 @@
+.scan-table-banner {
+  position: sticky;
+  top: 0; /* Or adjust depending on if layout has a global header */
+  z-index: 41; /* above filters */
+  background: rgba(38, 29, 20, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(212, 150, 42, 0.18);
+  padding: 12px 0;
+}
+
+.banner-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.banner-table-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-dm-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-creme);
+}
+
+.btn-change-table {
+  font-family: var(--font-dm-sans);
+  font-size: 11px;
+  color: rgba(242, 232, 213, 0.50);
+  background: transparent;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.btn-change-table:hover {
+  background: rgba(242, 232, 213, 0.1);
+  color: var(--color-creme);
+}
+
+/* Adjust filters wrapper top if banner is present */
+.scan-table-banner + .menu-filters-wrapper {
+  top: 45px;
+}
